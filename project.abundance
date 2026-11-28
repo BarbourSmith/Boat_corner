@@ -8,8 +8,8 @@
   "allAtoms": [
     {
       "atomType": "Molecule",
-      "x": 0.4266,
-      "y": 0.8535,
+      "x": 0.3968,
+      "y": 0.8507,
       "uniqueID": "id-10",
       "name": "Reference Images",
       "topLevel": false,
@@ -454,8 +454,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.4782,
-      "y": 0.3042,
+      "x": 0.5146,
+      "y": 0.1493,
       "uniqueID": "id-136",
       "name": "Corner Frame",
       "topLevel": false,
@@ -2688,8 +2688,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.3168,
-      "y": 0.6451,
+      "x": 0.0847,
+      "y": 0.5972,
       "uniqueID": "id-1602",
       "name": "Fender Fasteners",
       "topLevel": false,
@@ -3626,8 +3626,8 @@
     },
     {
       "atomType": "GitHubMolecule",
-      "x": 0.7659,
-      "y": 0.2676,
+      "x": 0.7672,
+      "y": 0.2338,
       "uniqueID": "id-1976",
       "name": "selected.Chamfer",
       "ioValues": [
@@ -3747,8 +3747,8 @@
     },
     {
       "atomType": "ExtractTag",
-      "x": 0.8208,
-      "y": 0.6141,
+      "x": 0.7923,
+      "y": 0.538,
       "uniqueID": "id-1992",
       "name": "Extract printed",
       "ioValues": [
@@ -3812,8 +3812,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.55,
-      "y": 0.75,
+      "x": 0.3935,
+      "y": 0.6282,
       "uniqueID": "id-3596",
       "name": "Lower Corner Fender",
       "ioValues": [
@@ -3907,8 +3907,8 @@
             }
           ],
           "interpreterVersion": 1,
-          "code": "// Mirror every part top-to-bottom (across the XY plane, z -> -z), keeping tags, colors and BOM.\nfunction run(assembly: Assembly) {\n  return assembly.onLeafs((leaf) => {\n    if (leaf.geometry instanceof replicad.Drawing) {\n      return leaf\n    }\n    leaf.geometry = leaf.geometry.mirror(\"XY\")\n    if (leaf.geometry instanceof replicad.Face) {\n      leaf.geometry = leaf.geometry.flipOrientation()\n    }\n    return leaf\n  })\n}",
-          "compiledCode": "\"use strict\";\n// Mirror every part top-to-bottom (across the XY plane, z -> -z), keeping tags, colors and BOM.\nfunction run(assembly) {\n    return assembly.onLeafs((leaf) => {\n        if (leaf.geometry instanceof replicad.Drawing) {\n            return leaf;\n        }\n        leaf.geometry = leaf.geometry.mirror(\"XY\");\n        if (leaf.geometry instanceof replicad.Face) {\n            leaf.geometry = leaf.geometry.flipOrientation();\n        }\n        return leaf;\n    });\n}\n"
+          "code": "// Mirror every part top-to-bottom (across the XY plane, z -> -z), keeping colors and BOM.\n// The mirrored fender's \"printed\" tag becomes \"lower fender\" so the two fenders extract separately.\nfunction retag(node: any) {\n  if (Array.isArray(node.tags)) {\n    node.tags = node.tags.map((t: string) => (t === \"printed\" ? \"lower fender\" : t))\n  }\n  if (Array.isArray(node.geometry)) node.geometry.forEach(retag)\n}\n\nfunction run(assembly: Assembly) {\n  const mirrored = assembly.onLeafs((leaf) => {\n    if (leaf.geometry instanceof replicad.Drawing) {\n      return leaf\n    }\n    leaf.geometry = leaf.geometry.mirror(\"XY\")\n    if (leaf.geometry instanceof replicad.Face) {\n      leaf.geometry = leaf.geometry.flipOrientation()\n    }\n    return leaf\n  })\n  retag(mirrored)\n  return mirrored\n}",
+          "compiledCode": "\"use strict\";\n// Mirror every part top-to-bottom (across the XY plane, z -> -z), keeping colors and BOM.\n// The mirrored fender's \"printed\" tag becomes \"lower fender\" so the two fenders extract separately.\nfunction retag(node) {\n    if (Array.isArray(node.tags)) {\n        node.tags = node.tags.map((t) => (t === \"printed\" ? \"lower fender\" : t));\n    }\n    if (Array.isArray(node.geometry))\n        node.geometry.forEach(retag);\n}\nfunction run(assembly) {\n    const mirrored = assembly.onLeafs((leaf) => {\n        if (leaf.geometry instanceof replicad.Drawing) {\n            return leaf;\n        }\n        leaf.geometry = leaf.geometry.mirror(\"XY\");\n        if (leaf.geometry instanceof replicad.Face) {\n            leaf.geometry = leaf.geometry.flipOrientation();\n        }\n        return leaf;\n    });\n    retag(mirrored);\n    return mirrored;\n}\n"
         },
         {
           "atomType": "Equation",
@@ -3989,9 +3989,62 @@
       "fileTypeVersion": 1
     },
     {
+      "atomType": "ExtractTag",
+      "x": 0.8,
+      "y": 0.75,
+      "uniqueID": "id-3703",
+      "name": "Extract lower fender",
+      "ioValues": [
+        {
+          "name": "geometry",
+          "ioValue": "__GEOMETRY_INPUT__"
+        }
+      ],
+      "tagIndex": 0,
+      "selectedTags": [
+        "lower fender"
+      ],
+      "includeUntagged": false,
+      "notKeepOut": false
+    },
+    {
+      "atomType": "Export",
+      "x": 0.95,
+      "y": 0.75,
+      "uniqueID": "id-3706",
+      "ioValues": [
+        {
+          "name": "geometry",
+          "ioValue": "__GEOMETRY_INPUT__"
+        },
+        {
+          "name": "File Type",
+          "ioValue": "STEP",
+          "currentEquation": "STEP"
+        },
+        {
+          "name": "Resolution (dpi)",
+          "ioValue": 96
+        },
+        {
+          "name": "STL Tolerance",
+          "ioValue": 0.05
+        },
+        {
+          "name": "Part Name",
+          "ioValue": "Lower_corner_fender",
+          "currentEquation": "Lower_corner_fender"
+        }
+      ],
+      "type": null,
+      "resolution": 96,
+      "importIndex": 0,
+      "partName": "Lower_corner_fender"
+    },
+    {
       "atomType": "Molecule",
-      "x": 0.3862,
-      "y": 0.4901,
+      "x": 0.3108,
+      "y": 0.2225,
       "uniqueID": "id-583",
       "name": "Corner Fender",
       "ioValues": [
@@ -5544,8 +5597,8 @@
     },
     {
       "atomType": "Assembly",
-      "x": 0.7,
-      "y": 0.6,
+      "x": 0.6488,
+      "y": 0.4169,
       "uniqueID": "id-604",
       "ioValues": [
         {
@@ -5617,6 +5670,11 @@
     },
     {
       "ap2Name": "geometry",
+      "ap1ID": "id-1976",
+      "ap2ID": "id-3703"
+    },
+    {
+      "ap2Name": "geometry",
       "ap1ID": "id-1992",
       "ap2ID": "id-1995"
     },
@@ -5624,6 +5682,11 @@
       "ap2Name": "Shape5",
       "ap1ID": "id-3596",
       "ap2ID": "id-604"
+    },
+    {
+      "ap2Name": "geometry",
+      "ap1ID": "id-3703",
+      "ap2ID": "id-3706"
     },
     {
       "ap2Name": "Upper Fender",
