@@ -8,8 +8,8 @@
   "allAtoms": [
     {
       "atomType": "Molecule",
-      "x": 0.2844,
-      "y": 0.9239,
+      "x": 0.2903,
+      "y": 0.8141,
       "uniqueID": "id-10",
       "name": "Reference Images",
       "topLevel": false,
