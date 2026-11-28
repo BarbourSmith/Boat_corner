@@ -3922,8 +3922,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.4914,
-      "y": 0.1437,
+      "x": 0.4266,
+      "y": 0.1211,
       "uniqueID": "id-4630",
       "name": "Starboard Light Fender",
       "ioValues": [
@@ -4813,8 +4813,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.7321,
-      "y": 0.7577,
+      "x": 0.5218,
+      "y": 0.262,
       "uniqueID": "id-4787",
       "name": "Port Light Fender",
       "ioValues": [
@@ -4878,8 +4878,8 @@
     },
     {
       "atomType": "ExtractTag",
-      "x": 0.7738,
-      "y": 0.5521,
+      "x": 0.578,
+      "y": 0.1324,
       "uniqueID": "id-4858",
       "name": "Extract printed",
       "ioValues": [
@@ -4897,8 +4897,8 @@
     },
     {
       "atomType": "Export",
-      "x": 0.95,
-      "y": 0.25,
+      "x": 0.7255,
+      "y": 0.1746,
       "uniqueID": "id-4861",
       "ioValues": [
         {
@@ -4931,8 +4931,8 @@
     },
     {
       "atomType": "ExtractTag",
-      "x": 0.8505,
-      "y": 0.7662,
+      "x": 0.6085,
+      "y": 0.3099,
       "uniqueID": "id-4867",
       "name": "Extract printed",
       "ioValues": [
@@ -4950,8 +4950,8 @@
     },
     {
       "atomType": "Export",
-      "x": 0.95,
-      "y": 0.4,
+      "x": 0.7262,
+      "y": 0.3239,
       "uniqueID": "id-4870",
       "ioValues": [
         {
