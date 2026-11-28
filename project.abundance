@@ -211,8 +211,8 @@
         },
         {
           "atomType": "Rotate",
-          "x": 0.85,
-          "y": 0.8,
+          "x": 0.8512,
+          "y": 0.8028,
           "uniqueID": "id-2762",
           "ioValues": [
             {
@@ -3812,6 +3812,184 @@
     },
     {
       "atomType": "Molecule",
+      "x": 0.55,
+      "y": 0.75,
+      "uniqueID": "id-3596",
+      "name": "Lower Corner Fender",
+      "ioValues": [
+        {
+          "name": "Upper Fender",
+          "ioValue": "__GEOMETRY_INPUT__"
+        },
+        {
+          "name": "Upper Fasteners",
+          "ioValue": "__GEOMETRY_INPUT__"
+        },
+        {
+          "name": "Frame Height",
+          "ioValue": 431.8
+        }
+      ],
+      "topLevel": false,
+      "allAtoms": [
+        {
+          "atomType": "Output",
+          "x": 0.98,
+          "y": 0.5,
+          "uniqueID": "id-3598",
+          "ioValues": [
+            {
+              "name": "number or geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ]
+        },
+        {
+          "atomType": "Input",
+          "x": 0.0254,
+          "y": 0.1538,
+          "uniqueID": "id-3600",
+          "name": "Upper Fender",
+          "type": "geometry",
+          "options": []
+        },
+        {
+          "atomType": "Input",
+          "x": 0.0254,
+          "y": 0.2462,
+          "uniqueID": "id-3603",
+          "name": "Upper Fasteners",
+          "type": "geometry",
+          "options": []
+        },
+        {
+          "atomType": "Input",
+          "x": 0.0254,
+          "y": 0.3385,
+          "uniqueID": "id-3606",
+          "name": "Frame Height",
+          "type": "number",
+          "options": []
+        },
+        {
+          "atomType": "Assembly",
+          "x": 0.3,
+          "y": 0.4,
+          "uniqueID": "id-3609",
+          "ioValues": [
+            {
+              "name": "makeDisjoint",
+              "ioValue": false
+            },
+            {
+              "name": "Shape 1",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "Shape2",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "Shape3",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ]
+        },
+        {
+          "atomType": "Code",
+          "x": 0.5,
+          "y": 0.4,
+          "uniqueID": "id-3682",
+          "ioValues": [
+            {
+              "name": "assembly",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ],
+          "interpreterVersion": 1,
+          "code": "// Mirror every part top-to-bottom (across the XY plane, z -> -z), keeping tags, colors and BOM.\nfunction run(assembly: Assembly) {\n  return assembly.onLeafs((leaf) => {\n    if (leaf.geometry instanceof replicad.Drawing) {\n      return leaf\n    }\n    leaf.geometry = leaf.geometry.mirror(\"XY\")\n    if (leaf.geometry instanceof replicad.Face) {\n      leaf.geometry = leaf.geometry.flipOrientation()\n    }\n    return leaf\n  })\n}",
+          "compiledCode": "\"use strict\";\n// Mirror every part top-to-bottom (across the XY plane, z -> -z), keeping tags, colors and BOM.\nfunction run(assembly) {\n    return assembly.onLeafs((leaf) => {\n        if (leaf.geometry instanceof replicad.Drawing) {\n            return leaf;\n        }\n        leaf.geometry = leaf.geometry.mirror(\"XY\");\n        if (leaf.geometry instanceof replicad.Face) {\n            leaf.geometry = leaf.geometry.flipOrientation();\n        }\n        return leaf;\n    });\n}\n"
+        },
+        {
+          "atomType": "Equation",
+          "x": 0.5,
+          "y": 0.75,
+          "uniqueID": "id-3692",
+          "name": "-1*x",
+          "ioValues": [
+            {
+              "name": "x",
+              "ioValue": 431.8
+            }
+          ],
+          "currentEquation": "-1*x"
+        },
+        {
+          "atomType": "Move",
+          "x": 0.7,
+          "y": 0.4,
+          "uniqueID": "id-3696",
+          "ioValues": [
+            {
+              "name": "geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            },
+            {
+              "name": "xDist",
+              "ioValue": 0
+            },
+            {
+              "name": "yDist",
+              "ioValue": 0
+            },
+            {
+              "name": "zDist",
+              "ioValue": -431.8
+            }
+          ]
+        }
+      ],
+      "allConnectors": [
+        {
+          "ap2Name": "Shape 1",
+          "ap1ID": "id-3600",
+          "ap2ID": "id-3609"
+        },
+        {
+          "ap2Name": "Shape2",
+          "ap1ID": "id-3603",
+          "ap2ID": "id-3609"
+        },
+        {
+          "ap2Name": "x",
+          "ap1ID": "id-3606",
+          "ap2ID": "id-3692"
+        },
+        {
+          "ap2Name": "assembly",
+          "ap1ID": "id-3609",
+          "ap2ID": "id-3682"
+        },
+        {
+          "ap2Name": "geometry",
+          "ap1ID": "id-3682",
+          "ap2ID": "id-3696"
+        },
+        {
+          "ap2Name": "zDist",
+          "ap1ID": "id-3692",
+          "ap2ID": "id-3696"
+        },
+        {
+          "ap2Name": "number or geometry",
+          "ap1ID": "id-3696",
+          "ap2ID": "id-3598"
+        }
+      ],
+      "fileTypeVersion": 1
+    },
+    {
+      "atomType": "Molecule",
       "x": 0.3862,
       "y": 0.4901,
       "uniqueID": "id-583",
@@ -5393,6 +5571,10 @@
         {
           "name": "Shape5",
           "ioValue": "__GEOMETRY_INPUT__"
+        },
+        {
+          "name": "Shape6",
+          "ioValue": "__GEOMETRY_INPUT__"
         }
       ]
     }
@@ -5407,6 +5589,11 @@
       "ap2Name": "Shape 1",
       "ap1ID": "id-136",
       "ap2ID": "id-604"
+    },
+    {
+      "ap2Name": "Upper Fasteners",
+      "ap1ID": "id-1602",
+      "ap2ID": "id-3596"
     },
     {
       "ap2Name": "Mounting Screws",
@@ -5432,6 +5619,16 @@
       "ap2Name": "geometry",
       "ap1ID": "id-1992",
       "ap2ID": "id-1995"
+    },
+    {
+      "ap2Name": "Shape5",
+      "ap1ID": "id-3596",
+      "ap2ID": "id-604"
+    },
+    {
+      "ap2Name": "Upper Fender",
+      "ap1ID": "id-583",
+      "ap2ID": "id-3596"
     },
     {
       "ap2Name": "Shape2",
