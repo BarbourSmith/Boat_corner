@@ -3625,127 +3625,6 @@
       "fileTypeVersion": 1
     },
     {
-      "atomType": "GitHubMolecule",
-      "x": 0.4478,
-      "y": 0.4366,
-      "uniqueID": "id-1976",
-      "name": "selected.Chamfer",
-      "ioValues": [
-        {
-          "name": "Geometry",
-          "ioValue": "__GEOMETRY_INPUT__"
-        },
-        {
-          "name": "Dist",
-          "ioValue": 5
-        }
-      ],
-      "topLevel": false,
-      "allAtoms": [
-        {
-          "atomType": "Output",
-          "x": 0.98,
-          "y": 0.5,
-          "uniqueID": "id-1972",
-          "ioValues": [
-            {
-              "name": "number or geometry",
-              "ioValue": "__GEOMETRY_INPUT__"
-            }
-          ]
-        },
-        {
-          "atomType": "Code",
-          "x": 0.4094,
-          "y": 0.4485,
-          "uniqueID": "id-1973",
-          "ioValues": [
-            {
-              "name": "toChamfer",
-              "ioValue": "__GEOMETRY_INPUT__"
-            },
-            {
-              "name": "distance",
-              "ioValue": 5
-            }
-          ],
-          "interpreterVersion": 1,
-          "code": "function run(toChamfer: Assembly, distance: number) {\n  return toChamfer.onLeafs((leaf) => {\n    if (leaf.geometry instanceof replicad.Drawing || !replicad.isShape3D(leaf.geometry)) {\n      return leaf;\n    }\n    if (leaf.selection?.part) {\n      leaf.geometry = leaf.geometry.chamfer(distance)\n      return leaf;\n    }\n    // else apply only to filtered faces and edges\n    let edgesToChamfer: replicad.Edge[] = []\n    if (leaf.selection?.faces) {\n      leaf.selection.faces.forEach((faceIndex) => {\n        edgesToChamfer.push(...leaf.geometry.faces[faceIndex].edges)\n      });\n    }\n    if (leaf.selection?.edges) {\n      edgesToChamfer.push(...leaf.selection.edges.map((index) => leaf.geometry.edges[index]))\n    }\n    if (edgesToChamfer.length == 0) {\n      return leaf;\n    }\n    edgesToChamfer = edgesToChamfer.filter((e) => e != null)\n    if (edgesToChamfer.length == 0) {\n      return leaf;\n    }\n    leaf.geometry = leaf.geometry.chamfer(distance, (e) => { return e.inList(edgesToChamfer.map((e) => e.clone())) })\n    return leaf;\n  })\n}",
-          "compiledCode": "\"use strict\";\nfunction run(toChamfer, distance) {\n    return toChamfer.onLeafs((leaf) => {\n        if (leaf.geometry instanceof replicad.Drawing || !replicad.isShape3D(leaf.geometry)) {\n            return leaf;\n        }\n        if (leaf.selection?.part) {\n            leaf.geometry = leaf.geometry.chamfer(distance);\n            return leaf;\n        }\n        // else apply only to filtered faces and edges\n        let edgesToChamfer = [];\n        if (leaf.selection?.faces) {\n            leaf.selection.faces.forEach((faceIndex) => {\n                edgesToChamfer.push(...leaf.geometry.faces[faceIndex].edges);\n            });\n        }\n        if (leaf.selection?.edges) {\n            edgesToChamfer.push(...leaf.selection.edges.map((index) => leaf.geometry.edges[index]));\n        }\n        if (edgesToChamfer.length == 0) {\n            return leaf;\n        }\n        edgesToChamfer = edgesToChamfer.filter((e) => e != null);\n        if (edgesToChamfer.length == 0) {\n            return leaf;\n        }\n        leaf.geometry = leaf.geometry.chamfer(distance, (e) => { return e.inList(edgesToChamfer.map((e) => e.clone())); });\n        return leaf;\n    });\n}\n"
-        },
-        {
-          "atomType": "Input",
-          "x": 0.0254,
-          "y": 0.1538,
-          "uniqueID": "id-1974",
-          "name": "Geometry",
-          "type": "edgeselect",
-          "options": [],
-          "selectedEdgeData": {
-            "12": [
-              35,
-              28
-            ]
-          }
-        },
-        {
-          "atomType": "Input",
-          "x": 0.0254,
-          "y": 0.2462,
-          "uniqueID": "id-1975",
-          "name": "Dist",
-          "options": []
-        }
-      ],
-      "allConnectors": [
-        {
-          "ap2Name": "number or geometry",
-          "ap1ID": "id-1973",
-          "ap2ID": "id-1972"
-        },
-        {
-          "ap2Name": "toChamfer",
-          "ap1ID": "id-1974",
-          "ap2ID": "id-1973"
-        },
-        {
-          "ap2Name": "distance",
-          "ap1ID": "id-1975",
-          "ap2ID": "id-1973"
-        }
-      ],
-      "parentRepo": {
-        "contentURL": "https://raw.githubusercontent.com/BarbourSmith/selected.Chamfer/master/project.abundance?sanitize=true",
-        "dateCreated": "2026-08-19T20:59:51Z",
-        "dateModified": "2026-08-19T21:35:58Z",
-        "description": "Chamfers the selected edge that the user picks",
-        "forks": 0,
-        "githubMoleculesUsed": [],
-        "html_url": "https://github.com/BarbourSmith/selected.Chamfer",
-        "lastFoundGit": "2026-11-02T18:23:39.020Z",
-        "likes": 0,
-        "owner": "BarbourSmith",
-        "pngURL": "https://raw.githubusercontent.com/BarbourSmith/selected.Chamfer/master/project.png?sanitize=true",
-        "privateRepo": false,
-        "pullRequests": [],
-        "ranking": 1,
-        "readme": "https://raw.githubusercontent.com/BarbourSmith/selected.Chamfer/master/README.md?sanitize=true",
-        "searchField": "selected.chamfer barboursmith chamfers the selected edge that the user picks ",
-        "svgURL": "https://raw.githubusercontent.com/BarbourSmith/selected.Chamfer/master/project.svg?sanitize=true",
-        "topMoleculeID": "",
-        "topics": [],
-        "userRanking": 0,
-        "userSetAsThumbnail": false,
-        "yyyy": 2026,
-        "repoName": "selected.Chamfer",
-        "isLocal": false
-      },
-      "unitsKey": "MM",
-      "fileTypeVersion": 1,
-      "scaleToProjectUnits": true,
-      "lastReloadedFromGithubAt": 1793670297255
-    },
-    {
       "atomType": "ExtractTag",
       "x": 0.5602,
       "y": 0.6451,
@@ -5754,6 +5633,25 @@
                 }
               ],
               "selectedColor": "Black"
+            },
+            {
+              "atomType": "Code",
+              "x": 0.85,
+              "y": 0.56,
+              "uniqueID": "id-4886",
+              "ioValues": [
+                {
+                  "name": "body",
+                  "ioValue": "__GEOMETRY_INPUT__"
+                },
+                {
+                  "name": "distance",
+                  "ioValue": 5
+                }
+              ],
+              "interpreterVersion": 1,
+              "code": "function run(body: Assembly, distance: number = 5) {\n  return body.onLeafs((leaf) => {\n    if (leaf.geometry instanceof replicad.Drawing || !replicad.isShape3D(leaf.geometry)) return leaf\n    const shape = leaf.geometry\n    const [[minX, minY, zBot], [, , zTop]] = shape.boundingBox.bounds\n    const tol = 1e-3\n    const outer = shape.edges.filter((edge) => {\n      const [[x0, y0, z0], [, , z1]] = edge.boundingBox.bounds\n      if (Math.abs(z1 - z0) > tol) return false\n      const onTopOrBottom = Math.abs(z0 - zTop) < tol || Math.abs(z0 - zBot) < tol\n      // outer edges reach the outboard walls; inner edges sit on the rail faces\n      return onTopOrBottom && (x0 < minX + 5 || y0 < minY + 5)\n    })\n    leaf.geometry = shape.chamfer(distance, (e) => e.inList(outer))\n    return leaf\n  })\n}",
+              "compiledCode": "\"use strict\";\nfunction run(body, distance = 5) {\n    return body.onLeafs((leaf) => {\n        if (leaf.geometry instanceof replicad.Drawing || !replicad.isShape3D(leaf.geometry))\n            return leaf;\n        const shape = leaf.geometry;\n        const [[minX, minY, zBot], [, , zTop]] = shape.boundingBox.bounds;\n        const tol = 1e-3;\n        const outer = shape.edges.filter((edge) => {\n            const [[x0, y0, z0], [, , z1]] = edge.boundingBox.bounds;\n            if (Math.abs(z1 - z0) > tol)\n                return false;\n            const onTopOrBottom = Math.abs(z0 - zTop) < tol || Math.abs(z0 - zBot) < tol;\n            // outer edges reach the outboard walls; inner edges sit on the rail faces\n            return onTopOrBottom && (x0 < minX + 5 || y0 < minY + 5);\n        });\n        leaf.geometry = shape.chamfer(distance, (e) => e.inList(outer));\n        return leaf;\n    });\n}\n"
             }
           ],
           "allConnectors": [
@@ -5788,9 +5686,9 @@
               "ap2ID": "id-1458"
             },
             {
-              "ap2Name": "geometry",
+              "ap2Name": "body",
               "ap1ID": "id-1458",
-              "ap2ID": "id-1989"
+              "ap2ID": "id-4886"
             },
             {
               "ap2Name": "number or geometry",
@@ -5801,6 +5699,11 @@
               "ap2Name": "geometry",
               "ap1ID": "id-1989",
               "ap2ID": "id-1464"
+            },
+            {
+              "ap2Name": "geometry",
+              "ap1ID": "id-4886",
+              "ap2ID": "id-1989"
             }
           ],
           "fileTypeVersion": 1
@@ -6722,21 +6625,6 @@
     },
     {
       "ap2Name": "geometry",
-      "ap1ID": "id-1976",
-      "ap2ID": "id-1992"
-    },
-    {
-      "ap2Name": "number or geometry",
-      "ap1ID": "id-1976",
-      "ap2ID": "id-2"
-    },
-    {
-      "ap2Name": "geometry",
-      "ap1ID": "id-1976",
-      "ap2ID": "id-3703"
-    },
-    {
-      "ap2Name": "geometry",
       "ap1ID": "id-1992",
       "ap2ID": "id-1995"
     },
@@ -6791,9 +6679,19 @@
       "ap2ID": "id-604"
     },
     {
-      "ap2Name": "Geometry",
+      "ap2Name": "geometry",
       "ap1ID": "id-604",
-      "ap2ID": "id-1976"
+      "ap2ID": "id-1992"
+    },
+    {
+      "ap2Name": "number or geometry",
+      "ap1ID": "id-604",
+      "ap2ID": "id-2"
+    },
+    {
+      "ap2Name": "geometry",
+      "ap1ID": "id-604",
+      "ap2ID": "id-3703"
     }
   ],
   "unitsKey": "MM",
