@@ -5052,8 +5052,8 @@
     },
     {
       "atomType": "ExtractTag",
-      "x": 0.8485,
-      "y": 0.7775,
+      "x": 0.8505,
+      "y": 0.7662,
       "uniqueID": "id-4867",
       "name": "Extract printed",
       "ioValues": [
@@ -6659,8 +6659,8 @@
     },
     {
       "atomType": "Assembly",
-      "x": 0.3876,
-      "y": 0.4169,
+      "x": 0.3677,
+      "y": 0.3944,
       "uniqueID": "id-604",
       "ioValues": [
         {
