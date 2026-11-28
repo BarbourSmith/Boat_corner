@@ -8,8 +8,8 @@
   "allAtoms": [
     {
       "atomType": "Molecule",
-      "x": 0.3968,
-      "y": 0.8507,
+      "x": 0.2844,
+      "y": 0.9239,
       "uniqueID": "id-10",
       "name": "Reference Images",
       "topLevel": false,
@@ -454,8 +454,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.5146,
-      "y": 0.1493,
+      "x": 0.2771,
+      "y": 0.1211,
       "uniqueID": "id-136",
       "name": "Corner Frame",
       "topLevel": false,
@@ -2688,8 +2688,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.0847,
-      "y": 0.5972,
+      "x": 0.0397,
+      "y": 0.6028,
       "uniqueID": "id-1602",
       "name": "Fender Fasteners",
       "topLevel": false,
@@ -3626,8 +3626,8 @@
     },
     {
       "atomType": "GitHubMolecule",
-      "x": 0.6984,
-      "y": 0.2282,
+      "x": 0.4478,
+      "y": 0.4366,
       "uniqueID": "id-1976",
       "name": "selected.Chamfer",
       "ioValues": [
@@ -3747,8 +3747,8 @@
     },
     {
       "atomType": "ExtractTag",
-      "x": 0.7857,
-      "y": 0.1944,
+      "x": 0.5602,
+      "y": 0.6451,
       "uniqueID": "id-1992",
       "name": "Extract printed",
       "ioValues": [
@@ -3766,8 +3766,8 @@
     },
     {
       "atomType": "Export",
-      "x": 0.881,
-      "y": 0.2085,
+      "x": 0.6336,
+      "y": 0.7127,
       "uniqueID": "id-1995",
       "ioValues": [
         {
@@ -3812,8 +3812,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.3935,
-      "y": 0.6282,
+      "x": 0.2335,
+      "y": 0.6986,
       "uniqueID": "id-3596",
       "name": "Lower Corner Fender",
       "ioValues": [
@@ -3990,8 +3990,8 @@
     },
     {
       "atomType": "ExtractTag",
-      "x": 0.746,
-      "y": 0.7634,
+      "x": 0.4669,
+      "y": 0.8507,
       "uniqueID": "id-3703",
       "name": "Extract lower fender",
       "ioValues": [
@@ -4009,8 +4009,8 @@
     },
     {
       "atomType": "Export",
-      "x": 0.8598,
-      "y": 0.7408,
+      "x": 0.6243,
+      "y": 0.8986,
       "uniqueID": "id-3706",
       "ioValues": [
         {
@@ -4043,8 +4043,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.75,
-      "y": 0.25,
+      "x": 0.4914,
+      "y": 0.1437,
       "uniqueID": "id-4630",
       "name": "Starboard Light Fender",
       "ioValues": [
@@ -4934,8 +4934,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.75,
-      "y": 0.4,
+      "x": 0.7321,
+      "y": 0.7577,
       "uniqueID": "id-4787",
       "name": "Port Light Fender",
       "ioValues": [
@@ -4999,8 +4999,8 @@
     },
     {
       "atomType": "ExtractTag",
-      "x": 0.85,
-      "y": 0.25,
+      "x": 0.7738,
+      "y": 0.5521,
       "uniqueID": "id-4858",
       "name": "Extract printed",
       "ioValues": [
@@ -5052,8 +5052,8 @@
     },
     {
       "atomType": "ExtractTag",
-      "x": 0.85,
-      "y": 0.4,
+      "x": 0.8485,
+      "y": 0.7775,
       "uniqueID": "id-4867",
       "name": "Extract printed",
       "ioValues": [
@@ -5105,8 +5105,8 @@
     },
     {
       "atomType": "Molecule",
-      "x": 0.3108,
-      "y": 0.2225,
+      "x": 0.1832,
+      "y": 0.1972,
       "uniqueID": "id-583",
       "name": "Corner Fender",
       "ioValues": [
@@ -6659,7 +6659,7 @@
     },
     {
       "atomType": "Assembly",
-      "x": 0.6488,
+      "x": 0.3876,
       "y": 0.4169,
       "uniqueID": "id-604",
       "ioValues": [
